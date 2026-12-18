@@ -207,7 +207,7 @@ respectively SIM card is shown below.
     health_check_interval = 600
     imei = 35972xxxxxxxxxx
     encoding = UCS2
-    #email_address = foo@example.com
+    #email_address = foo@example.com, bar@example.com
 
 The configuration is in the INI format. The modem is identified via a string.
 Here it is ``00`` written in brackets. It refers to the modem slot ``00``,
@@ -275,6 +275,13 @@ connection
     AT+CGSN
     86053XXXXXXXXXX
 
+The ``encoding`` parameter specifies the SMS encoding. The software supports basically UCS2. Incompatiblities are
+expected here.
+
+Another parameter ``email_address`` allows you to specify a specific e-mail address to be used for SMS to this modem
+or SIM card. If no e-mail address is specified, the mail e-mail address is used. Multiple addresses are supported,
+separated by comma, space or tab.
+
 smsgate.conf
 --------------------
 
@@ -295,7 +302,8 @@ as described below.
 
 A first section defines the SMTPS E-mail account for the SMTP delivery of received SMS. At the moment,
 it is required to use SMTPS. The 'STARTTLS' mechanism is not supported. The ``recipient``
-defines the destination E-mail address that receives incoming SMS. If E-mail forwarding
+defines the destination E-mail address that receives incoming SMS. Multiple e-mail addresses can be specified
+separated by comma, space, or tab. If E-mail forwarding
 is not desired, the option can be disabled via the ``enabled`` setting by setting its
 value to ``False``.
 

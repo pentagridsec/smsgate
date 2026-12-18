@@ -45,6 +45,7 @@ from typing import Optional, List
 
 import bcrypt
 
+SPLIT_VALUES_RE = r'[ \,\t]'
 
 def cleanup_phone_number(phone_number: str) -> Optional[str]:
     """

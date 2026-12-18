@@ -169,16 +169,16 @@ class SMTPDelivery:
 
         return self.health_state, self.health_logs
 
-    def send_mail(self, receiver_email: str, sms: SMS) -> bool:
+    def send_mail(self, receiver_emails: List[str], sms: SMS) -> bool:
         """
         Deliver an SMS as E-mail.
 
-        @param receiver_email: The recipient's e-mail address.
+        @param receiver_emails: The recipient's e-mail addresses as list.
         @param sms: A SMS object to send as e-mail.
         @return: Returns True, if the E-mail was delivered to the Mail server and accepted. Returns False on error.
         """
         self.l.info(
-            f"[{sms.get_id()}] Sending SMS as E-mail to recipient {receiver_email}."
+            f"[{sms.get_id()}] Sending SMS as E-mail to recipient {receiver_emails}."
         )
 
         for i in range(1, 3):
@@ -197,21 +197,23 @@ class SMTPDelivery:
                     mail_body = sms.to_string().encode('ascii', 'ignore').decode('utf-8')
                     msg = MIMEText(mail_body)
 
-                msg["Subject"] = f"SMS from {sms.get_sender()} to {sms.get_recipient()} via modem [{sms.get_receiving_modem().get_identifier()}]"
-                msg["From"] = self.user
-                msg["To"] = receiver_email
-
                 if self.server is None:
                     self._create_connection()
 
-                self.l.info(
-                    f"[{sms.get_id()}] Going to send E-mail from {self.user} to {receiver_email}."
-                )
+                msg["Subject"] = f"SMS from {sms.get_sender()} to {sms.get_recipient()} via modem [{sms.get_receiving_modem().get_identifier()}]"
+                msg["From"] = self.user
 
-                assert(self.server is not None)
+                for recipient_email in receiver_emails:
+                    msg["To"] = recipient_email
 
-                self.server.sendmail(self.user, receiver_email, msg.as_string())
-                self.l.info(f"[{sms.get_id()}] Sending E-mail was successful.")
+                    self.l.info(
+                        f"[{sms.get_id()}] Going to send E-mail from {self.user} to {receiver_email}."
+                    )
+
+                    assert(self.server is not None)
+
+                    self.server.sendmail(self.user, recipient_email, msg.as_string())
+                    self.l.info(f"[{sms.get_id()}] Sending E-mail to {recipient_email} was successful.")
 
                 # A successful delivery clears the error state
                 self.health_state = "OK"

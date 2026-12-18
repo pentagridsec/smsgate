@@ -64,7 +64,7 @@ class ModemConfig:
     sms_self_test_interval: str
     imei: str
     encoding: str
-    email_address: str
+    email_addresses: str
 
     def verify(self) -> bool:
 
@@ -109,6 +109,9 @@ class ModemConfig:
 
         return True
 
+def _post_process(self: ModemConfig) -> ModemConfig:
+    self.email_addresses = self.email_addresses.split(helper.SPLIT_VALUES_RE)
+    return self
 
 def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,
                       sms_self_test_interval: str) -> ModemConfig:
@@ -133,4 +136,4 @@ def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,
         sim_config.get(identifier, "imei", fallback=None),
         sim_config.get(identifier, "encoding", fallback="GSM"),
         sim_config.get(identifier, "email_address", fallback=None)
-    )
+    )._post_process()

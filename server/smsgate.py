@@ -147,15 +147,15 @@ class SmsGate:
                     self.l.info(f"[{_sms.get_id()}] Try to deliver SMS via E-mail.")
 
                     # Check if the modem config has a specific recipient
-                    recipient = _sms.get_receiving_modem().get_modem_config().email_address
-                    if recipient is None:
+                    recipients = _sms.get_receiving_modem().get_modem_config().email_addresses
+                    if recipients is None:
                         self.l.debug("Failed to look up recipient's e-mail address in modem config. Reading recipient from main configuration.")
                         # Otherwise read recipient from main configuration
-                        recipient = self.config.get("mail", "recipient")
+                        recipients = self.config.get("mail", "recipient").split(helper.SPLIT_VALUES_RE)
 
-                    self.l.debug(f"Will send e-mail to {recipient}.")
+                    self.l.debug(f"Will send e-mail to {recipients}.")
 
-                    if self.smtp_delivery.send_mail(recipient, _sms):
+                    if self.smtp_delivery.send_mail(recipients, _sms):
                         self.l.info(f"[{_sms.get_id()}] E-mail was accepted by SMTP server.")
                     else:
                         self.l.info(f"[{_sms.get_id()}] There was an error delivering the SMS. Put SMS back into "

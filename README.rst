@@ -275,8 +275,8 @@ connection
     AT+CGSN
     86053XXXXXXXXXX
 
-The ``encoding`` parameter specifies the SMS encoding. The software supports basically UCS2. Incompatiblities are
-expected here.
+The ``encoding`` parameter specifies the SMS encoding. The software supports basically UCS2 and GSM. Incompatiblities are
+expected here, when dealing with non-latin characters.
 
 Another parameter ``email_address`` allows you to specify a specific e-mail address to be used for SMS to this modem
 or SIM card. If no e-mail address is specified, the mail e-mail address is used. Multiple addresses are supported,

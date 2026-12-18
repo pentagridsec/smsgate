@@ -61,11 +61,8 @@ def cleanup_phone_number(phone_number: str) -> Optional[str]:
     phone number in the before-mentioned format or returns None.
     """
 
-    phone_number = re.sub("[^\+\d]", "", phone_number)
-    if re.match("^\+\d+$", phone_number):
-        return phone_number
-    else:
-        return None
+    phone_number = re.sub(r"[^\+\d]", "", phone_number)
+    return phone_number if re.fullmatch(r"\+\d+", phone_number) else None
 
 
 def check_file_permissions(filename: str) -> bool:

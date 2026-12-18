@@ -169,7 +169,7 @@ class SMTPDelivery:
 
         return self.health_state, self.health_logs
 
-    def send_mail(self, receiver_emails: List[str], sms: SMS) -> bool:
+    def send_mail(self, receiver_emails: list[str], sms: SMS) -> bool:
         """
         Deliver an SMS as E-mail.
 
@@ -207,7 +207,7 @@ class SMTPDelivery:
                     msg["To"] = recipient_email
 
                     self.l.info(
-                        f"[{sms.get_id()}] Going to send E-mail from {self.user} to {receiver_email}."
+                        f"[{sms.get_id()}] Going to send E-mail from {self.user} to {recipient_email}."
                     )
 
                     assert(self.server is not None)

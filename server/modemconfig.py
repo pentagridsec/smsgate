@@ -38,7 +38,7 @@
 import configparser
 import logging
 from dataclasses import dataclass
-from typing import List
+from typing import List, Self
 
 import helper
 
@@ -109,9 +109,9 @@ class ModemConfig:
 
         return True
 
-def _post_process(self: ModemConfig) -> ModemConfig:
-    self.email_addresses = self.email_addresses.split(helper.SPLIT_VALUES_RE)
-    return self
+    def _post_process(self) -> Self:
+        self.email_addresses = self.email_addresses.split(helper.SPLIT_VALUES_RE)
+        return self
 
 def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,
                       sms_self_test_interval: str) -> ModemConfig:

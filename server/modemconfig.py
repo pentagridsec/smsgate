@@ -109,10 +109,6 @@ class ModemConfig:
 
         return True
 
-    def _post_process(self) -> Self:
-        self.email_addresses = filter(None, self.email_addresses.split(helper.SPLIT_VALUES_RE))
-        return self
-
 def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,
                       sms_self_test_interval: str) -> ModemConfig:
     return ModemConfig(
@@ -136,4 +132,4 @@ def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,
         sim_config.get(identifier, "imei", fallback=None),
         sim_config.get(identifier, "encoding", fallback="GSM"),
         sim_config.get(identifier, "email_address", fallback=None)
-    )._post_process()
+    )

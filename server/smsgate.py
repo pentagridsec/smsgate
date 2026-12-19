@@ -151,8 +151,10 @@ class SmsGate:
                     if not recipients:
                         self.l.debug("Failed to look up recipient's e-mail address in modem config. Reading recipient from main configuration.")
                         # Otherwise read recipient from main configuration
-                        recipients = filter(None, self.config.get("mail", "recipient").split(helper.SPLIT_VALUES_RE))
+                        recipients = self.config.get("mail", "recipient")
 
+                    # split recipients to list
+                    recipients = list(filter(None, recipients.split(helper.SPLIT_VALUES_RE)))
                     self.l.debug(f"Will send e-mail to {recipients}.")
 
                     if self.smtp_delivery.send_mail(recipients, _sms):

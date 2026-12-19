@@ -110,7 +110,7 @@ class ModemConfig:
         return True
 
     def _post_process(self) -> Self:
-        self.email_addresses = self.email_addresses.split(helper.SPLIT_VALUES_RE)
+        self.email_addresses = filter(None, self.email_addresses.split(helper.SPLIT_VALUES_RE))
         return self
 
 def read_modem_config(identifier: str, sim_config: configparser.ConfigParser,

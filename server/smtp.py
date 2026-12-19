@@ -181,7 +181,7 @@ class SMTPDelivery:
             f"[{sms.get_id()}] Sending SMS as E-mail to recipient {receiver_emails}."
         )
 
-        for i in range(1, 3):
+        for i in range(0, 2):
 
             if i > 0:
                 self.l.debug(f"[{sms.get_id()}] Try sending e-mail, again.")

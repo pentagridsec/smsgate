@@ -148,7 +148,7 @@ class SmsGate:
 
                     # Check if the modem config has a specific recipient
                     recipients = _sms.get_receiving_modem().get_modem_config().email_addresses
-                    if recipients is None:
+                    if not recipients:
                         self.l.debug("Failed to look up recipient's e-mail address in modem config. Reading recipient from main configuration.")
                         # Otherwise read recipient from main configuration
                         recipients = self.config.get("mail", "recipient").split(helper.SPLIT_VALUES_RE)

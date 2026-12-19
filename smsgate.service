@@ -26,6 +26,7 @@ MemoryDenyWriteExecute=yes
 RestrictRealtime=yes
 RestrictNamespaces=yes
 ReadOnlyPaths=/var/lib/smsgate/
+ReadWritePaths=/var/cache/smsgate/
 
 [Install]
 WantedBy=multi-user.target
